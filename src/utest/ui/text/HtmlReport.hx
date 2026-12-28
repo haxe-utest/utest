@@ -707,9 +707,7 @@ function utestRemoveTooltip() {
       <body>\n'+ s + '\n</body>\n</html>';
 
   function _handler(report : HtmlReport) {
-#if (php || neko || cpp || java || lua)
-    Sys.stdout().writeString(report.getHtml());
-#elseif js
+#if js
     if(Browser.document.readyState == 'loading') {
       function onReadyStateChange() {
         if(Browser.document.readyState != 'loading') {
@@ -832,6 +830,8 @@ utest.append_package = function(s) {
         ep(buf.toString());
       }
     }, 100);
+#elseif sys
+    Sys.stdout().writeString(report.getHtml());
 #else
     throw "no default handler for this platform";
 #end

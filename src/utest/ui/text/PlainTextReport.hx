@@ -159,9 +159,7 @@ class PlainTextReport implements IReport<PlainTextReport> {
     this.result = result;
     if (handler != null) handler(this);
     var exitCode = result.stats.isOk ? 0 : 1;
-#if (php || neko || cpp || cs || java || python || lua || eval || hl)
-    Sys.exit(exitCode);
-#elseif js
+#if js
     if(js.Syntax.code('typeof phantom != "undefined"'))
       js.Syntax.code('phantom').exit(exitCode);
     if(js.Syntax.code('typeof process != "undefined"'))
@@ -178,6 +176,8 @@ class PlainTextReport implements IReport<PlainTextReport> {
             // do nothing
           }, delay * 1000);
       }
+#elseif sys
+    Sys.exit(exitCode);
 #end
   }
 }
